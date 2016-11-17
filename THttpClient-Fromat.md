@@ -1,28 +1,28 @@
-## 结构  
+## Struct  
 <pre>thrift/XService.Client( TProtocol( TTransport( )))</pre>  
-## 示例  
+## Struct demo  
 <pre>thrift/XService.Client( TBinaryProtocol( THttpClient( URI )))</pre>  
   
-### 请求示例  
+### Request demo  
 <pre>$ curl  -H 'Accept:application/x-thrift' -H 'protocol:json' -H 'Content-Type:application/x-thrift' -d '[1,"test",1,0,{"1":{"rec":{"1":{"i64":1},"2":{"str":"hello word"},"3":{"i32":1}}}}]' 'http://127.0.0.1:8080/thrift/xservice'</pre>  
   
-### 请求体解析  
+### Request Body format  
 <pre>[
     1, //TMessageType.CALL=1
-    "test", //xservice的方法名
-    1, //++seqid,seqid初始0，代码中每调用一次XService的方法，都先自增；
-    0, //?
+    "test", //method name of xservice
+    1, //++seqid,seqid's initial value equals 0；
+    0, //??
     {
-        "1": { //?
-            "rec": { //?
+        "1": { //??
+            "rec": { //??
                 "1": {
-                    "i64": 1 //第一个参数类型及值
+                    "i64": 1 //first param type & value
                 },
                 "2": {
-                    "str": "hello word" //第二个参数类型及值
+                    "str": "hello word" //second param type & value
                 },
                 "3": {
-                    "i32": 1 //第三个参数类型及值
+                    "i32": 1 //third param type & value
                 }
                 //...
             }
@@ -30,37 +30,25 @@
     }
 ]</pre>  
   
-### 响应体解析  
+### Response format  
 <pre>[
-    1, //？请求的seqid
-    "test", //请求的service的方法名
-    2, //？TMessageType.REPLY=2
-    0, //？
+    1, //??seqid in Request?
+    "test", //method name in Request
+    2, //??TMessageType.REPLY=2
+    0, //??I have no idea
     {
-        "0": { //？
-            "rec": { //？返回值结构体
+        "0": { //??
+            "rec": { //return value struct, or out param struct??
                 "1": {
-                    "i32": 0 //？返回值结构体值1
+                    "i32": 0 
                 },
                 "2": {
-                    "i64": 0 //？返回值结构体值2
+                    "i64": 0 
                 },
-                "3": { //？返回值结构体值3
+                "3": { 
                     "rec": {
                         "1": {
                             "i64": 39100011
-                        },
-                        "2": {
-                            "i32": 0
-                        },
-                        "3": {
-                            "i32": 3
-                        },
-                        "4": {
-                            "i32": 1463975192
-                        },
-                        "5": {
-                            "i32": 1471751192
                         }
                     }
                 }
